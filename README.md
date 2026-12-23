@@ -130,14 +130,16 @@ What that means in practice for this repo:
   inline `[1]`-style marker in the translation. Dropping them would orphan the
   markers and delete content under terms 1 and 4. This is the only edition here
   with a second field; `normalise_edition` preserves all fields for that reason.
-- **Terms 2 and 3 are satisfied in the app**, not just here — Reading
-  Preferences shows a source line naming QuranEnc.com and the version. See
-  `translationSourceNote` in the app repo.
+- **Terms 2 and 3 are satisfied in the app**, not just here — the
+  note under the translation picker and the About screen name the publisher,
+  QuranEnc.com and the version. Both read the `ka-rwwad` record in
+  `src/content/translationCredits.ts` in the app repo.
 - **Term 6 is an ongoing obligation.** QuranEnc still flag this translation as
   "in progress", so revisions should be expected. The version is exposed nowhere
   in their API (and `georgian_rwwad` is absent from `/translations/list` for the
   same reason), so it has to be read off the website. On any re-fetch, bump both
-  the version above and `QURANENC_GEORGIAN_VERSION` in the app.
+  the version above and the `ka-rwwad` version in the app's
+  `src/content/translationCredits.ts` (its test pins the version too).
 - **Term 5**: report corrections via `POST https://quranenc.com/api/v1/translations/note`.
 
 ### `ro-islam4ro` is not from QUL either — same terms, same rules
@@ -181,13 +183,14 @@ How each is met:
   `ka-rwwad`, this edition happens to contain no literal newlines, so it raises
   no standing `pending-normalisation` finding. `qwtrans.UNMODIFIABLE` covers it,
   so the tooling cannot rewrite it.
-- **Terms 2 and 3 — in the app.** Reading Preferences shows a source line naming
-  Islam4ro.com, QuranEnc.com and the version (`translationSourceNote`, with
-  `QURANENC_ROMANIAN_VERSION` in the app).
+- **Terms 2 and 3 — in the app.** The note under the translation picker and
+  the About screen name Islam4ro.com, QuranEnc.com and the version, from the
+  `ro-islam4ro` record in the app's `src/content/translationCredits.ts`.
 - **Term 5** — report corrections via `POST https://quranenc.com/api/v1/translations/note`.
 - **Term 6 is an ongoing obligation.** Check `/translations/list/ro` for a newer
   `version`; on any re-fetch, bump both the version above and
-  `QURANENC_ROMANIAN_VERSION` in the app.
+  the `ro-islam4ro` version in the app's `src/content/translationCredits.ts`
+  (its test pins the version too).
 - **Term 7** — the app carries no advertising.
 
 **`ro-grigore.json` stays in this repo, deliberately**, like `cs-czech.json`: it
