@@ -27,6 +27,9 @@ jobs:
           python3 tools/qwt.py normalise --dry-run
           git diff --exit-code -- translations/
 
+      - name: Check the translators' notes
+        run: python3 tools/qwnotes.py check
+
       # The app caches each file forever and revalidates against
       # versions.json, so a data change landing without a regenerated
       # manifest ships to nobody who already has the old copy.

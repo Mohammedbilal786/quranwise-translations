@@ -210,6 +210,58 @@ are moved to `ro-islam4ro` by the app.
 | `translations/ka-rwwad.json` | Georgian | Rowwad Translation Center (via QuranEnc.com, **not** QUL) |
 | `translations/ro-islam4ro.json` | Romanian | Islam4ro.com (via QuranEnc.com, **not** QUL) |
 
+## `translation-notes/`
+
+Translators' notes (footnotes) for translations that came from QUL, whose export strips the
+notes QuranEnc publishes with them. One file per translation, fetched from **QuranEnc.com**
+under the seven terms quoted above. `ka-rwwad` and `ro-islam4ro` need none: they came from
+QuranEnc whole, notes included.
+
+| File | From | Version | Fetched | Ayahs | Notes |
+|---|---|---|---|---|---|
+| `translation-notes/en-sahih.json` | `english_saheeh`, Saheeh International, issued by Noor International Center | 1.1.2 | 2026-12-24 | 1,613 | 1,904 |
+
+**Merging a file here publishes it.** The owner approves each translation's notes first, all or
+none (term 1 allows no deletion), from the page `tools/qwnotes.py review` makes.
+
+**Never add an `f` field to the matching `translations/` file instead.** Installed apps print any
+`f` in full under the ayah, so every reader would get every note at once, with no app update.
+
+```json
+{
+  "schema": 1,
+  "edition": "en-sahih",
+  "source": { "site": "QuranEnc.com", "key": "english_saheeh", "version": "1.1.2", "notesSha256": "...", "textSha256": "..." },
+  "dir": "ltr",
+  "notes": { "2:2": { "f": "[8] Literally, ...", "m": [[87, "[8]"]], "h": "..." } }
+}
+```
+
+- `f`: QuranEnc's `footnotes` string for the ayah, byte for byte. Never split, trimmed or corrected.
+- `m`: the markers QuranEnc has in its text, in order, each with its place in **our** text
+  (a UTF-16 position). The place is `null` where our text is not identical to QuranEnc's once its
+  markers are out: the app then shows the note under the ayah and draws no number. A place is
+  never guessed. In English that is one ayah, 85:7, over one space.
+- `h`: a hash (FNV-1a, 32 bits, over UTF-16) of our text for that ayah. If the text on a phone is
+  not the one the places were made for, the app draws no numbers there.
+- The English numbers run from 2 to 2017 with 113 gaps, nearly all between the last note of one
+  surah and the first of the next. They look like notes on the surahs' titles, which QuranEnc's
+  API does not serve with the ayahs. The numbers stay as published.
+- `notesSha256`, `textSha256`: taken from the raw download when the file is built. `check` works
+  them out again from this file and from `translations/`.
+
+```sh
+python3 tools/qwnotes.py fetch en-sahih --cache DIR   # 115 requests, one at a time, never twice
+python3 tools/qwnotes.py build en-sahih --cache DIR
+python3 tools/qwnotes.py check --cache DIR            # against the raw download; CI runs it without
+python3 tools/qwt.py versions
+python3 tools/qwnotes.py outdated                     # term 6: has QuranEnc published a newer version?
+```
+
+**A change to `translations/en-sahih.json` needs its notes built again in the same commit**; `check`
+fails until they are. To withdraw a file, publish it with an empty `notes`: phones keep their copy
+of a file that is deleted.
+
 ## `topics/topics.json`
 
 Quranic topics/concepts data, sourced from [QUL's Ayah Topics resource](https://qul.tarteel.ai/resources/ayah-topics/45) — a structured concept graph (topic names, Ontology/Thematic/General categorization, parent/child hierarchy, and which ayahs belong to each topic), not translated prose. Converted from QUL's downloadable SQLite export; the `description`/`wiki_link`/`related_topics` columns were deliberately dropped (short encyclopedic text with unclear sourcing/licensing, and not needed for a "browse by theme" feature). Topics with zero associated ayahs (pure category nodes) are also excluded.

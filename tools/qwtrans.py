@@ -42,6 +42,7 @@ TRANSLATIONS = REPO / "translations"
 # on every documentation edit.
 DATA_DIRS = (
     "translations",
+    "translation-notes",
     "topics",
     "morphology",
     "similar-ayahs",
