@@ -1,6 +1,6 @@
 # quranwise-translations
 
-Quran translation text used by the [Quranwise](https://github.com/Mohammedbilal786/quranwise) app, served via [jsdelivr](https://www.jsdelivr.com/) from this repo since jsdelivr can't serve files from a private repo.
+Quran translation text used by the [Quranwise](https://github.com/Mohammedbilal786/quranwise) app, served from `https://data.quranwise.app` (GitHub Pages) and, when that does not answer and for older versions of the app, via [jsdelivr](https://www.jsdelivr.com/) from this repo, which has to be public for it.
 
 ## Source
 
@@ -58,6 +58,19 @@ python3 tools/qwt.py versions
 ```
 
 CI runs `versions --check` and fails the build if it is out of date.
+
+## Where the app gets the files
+
+- **`https://data.quranwise.app/<path>`**: GitHub Pages. The `publish` job in
+  `.github/workflows/check-translations.yml` puts there the files in `versions.json`, and that list,
+  after the checks have passed on `main`. Nothing else in this repo is published
+  (`python3 tools/qwt.py site <folder>` shows what is). A change can take 10 minutes to show.
+- **`https://cdn.jsdelivr.net/gh/Mohammedbilal786/quranwise-translations@main/<path>`**: what older
+  versions of the app ask, and what newer ones fall back to. It refuses repos over 50 MB some of
+  the time, and this one is over.
+
+The app checks every file against `versions.json`, whichever address it came from. **Never rename
+or remove a listed file:** older versions of the app still ask for it.
 
 ## Release checklist: a change to the Mushaf layout or the Indo-Pak text
 
