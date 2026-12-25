@@ -1,13 +1,18 @@
 # quran-morphology-corpus.txt — the Quranic Arabic Corpus
 
-A **verbatim** copy of the Quranic Arabic Corpus morphology export (Kais Dukes,
-<http://corpus.quran.com>), mirrored here so the app does not depend on a
+A changed version of the Quranic Arabic Corpus morphology data, version 0.4 (Kais
+Dukes, <http://corpus.quran.com>), mirrored here so the app does not depend on a
 third-party repository at runtime.
 
-Mirrored from <https://github.com/mustafa0x/quran-morphology> (itself a mirror of
-the file corpus.quran.com's own download page distributes), 2026-09-09.
-SHA-256 of the copy in this directory is recorded below; the file is byte-identical
-to what was fetched and has not been edited.
+It is **not** the Corpus's own file. It comes from
+<https://github.com/mustafa0x/quran-morphology>, copied on 2026-09-09. That project
+calls itself a fork of version 0.4: it replaced the Buckwalter letters with Arabic,
+added roots to several words, corrected many roots and lemmas, and changed some tags.
+Its own page lists the changes. The copy here is byte for byte what was fetched from
+that project, and we have not edited it. Its SHA-256 is below.
+
+(Until 2026-12-25 this page called the file a verbatim copy of the Corpus. That was
+wrong.)
 
 ## Licence and required attribution
 
@@ -18,11 +23,14 @@ The corpus is distributed under the GNU General Public License. Its terms state:
 > application, provided its source (the Quranic Arabic Corpus) is clearly
 > indicated, and a link is made to http://corpus.quran.com
 
-Accordingly:
+That is the Corpus's wording for its own file. The file here was changed by the
+project named above, and `morphology.json` beside it was put together by us from the
+roots and QUL's English word meanings. **Owner decision, 2026-12-25:** both stay in use
+as they are, and the owner accepts the licence risk.
 
-- This file is redistributed **verbatim** and must not be edited in place. If a
-  correction is ever needed, take it up with the upstream corpus rather than
-  patching the copy here.
+In practice:
+
+- Don't edit this file in place. A correction is a decision for the owner.
 - Any surface that shows this data must credit **the Quranic Arabic Corpus** and
   link to <http://corpus.quran.com>.
 
