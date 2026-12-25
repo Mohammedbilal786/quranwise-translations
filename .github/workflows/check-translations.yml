@@ -1,20 +1,24 @@
 name: check translations
 
-# The app fetches these files straight from this repo over jsdelivr, so a bad
-# push ships to every reader. This is the gate that was missing.
+# The app fetches these files from https://data.quranwise.app (GitHub Pages,
+# published below), and from this repo over jsdelivr when that does not answer,
+# so a bad push ships to every reader. This is the gate that was missing.
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
 
@@ -36,17 +40,70 @@ jobs:
       - name: Confirm versions.json matches the data
         run: python3 tools/qwt.py versions --check
 
+      # What data.quranwise.app serves: the files in versions.json and that list,
+      # as they were checked above. Made on a pull request too, so that a file it
+      # would not take shows before the merge.
+      - name: Put the files to publish together
+        run: python3 tools/qwt.py site "$RUNNER_TEMP/site"
+
+      - name: Keep them for the publish job
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ${{ runner.temp }}/site
+          retention-days: 1
+
+  # Publishes to https://data.quranwise.app what the job above checked, and only
+  # that. The domain is set in the repo's Pages settings; a CNAME file is not used.
+  publish:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write # deploy-pages proves with it which workflow is asking
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    # One at a time, and one that has started is let finish.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      # A slow or re-run job for an older commit must not put old files back.
+      - name: Is this still the newest commit on main?
+        id: newest
+        run: |
+          set -euo pipefail
+          head=$(git ls-remote "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" refs/heads/main | cut -f1)
+          test -n "$head"
+          if [ "$head" = "$GITHUB_SHA" ]; then
+            echo "yes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Not published: main is at $head now, and that commit's own run publishes it."
+          fi
+      - name: Publish
+        id: deploy
+        if: steps.newest.outputs.yes == 'true'
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  # A job of its own, so that jsdelivr being down does not stop the publishing.
+  purge:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
       # jsdelivr serves the mutable @main ref with max-age=604800, so a
       # validated push can take a week to reach an edge that has the old copy.
       # Only the manifest needs purging: every data file is fetched with a
       # ?v=<content hash> stamp that versions.json supplies, so once the fresh
-      # manifest is visible the rest follows. Runs last, so it only fires when
+      # manifest is visible the rest follows. Runs only when
       # the checks above passed, and only for main -- never for a pull
       # request, which has not changed what jsdelivr serves. A manual
       # workflow_dispatch on main purges too, which is the way to force a
       # refresh without inventing a data commit.
       - name: Purge the jsdelivr cache for versions.json
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
           set -euo pipefail
           url='https://purge.jsdelivr.net/gh/Mohammedbilal786/quranwise-translations@main/versions.json'

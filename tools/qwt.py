@@ -8,6 +8,7 @@
     python3 tools/qwt.py convert <in.json> <edition>   # QUL export -> repo file
     python3 tools/qwt.py versions              # regenerate versions.json
     python3 tools/qwt.py versions --check      # ...fail if it is out of date
+    python3 tools/qwt.py site <folder>         # what data.quranwise.app serves
 
 `check` exits non-zero on any new blocker-severity finding, which is what
 makes it usable from CI; --strict also fails on the known backlog. `convert`
@@ -20,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -227,6 +229,33 @@ def cmd_versions(args) -> int:
     return 0
 
 
+def cmd_site(args) -> int:
+    """Copy the files in versions.json, and that list, into an empty folder.
+
+    Nothing else in this repo is published: not the tools, the known issues or
+    the READMEs. The app checks each file against the list, so one that is not
+    the file listed would be refused by every phone: stop here instead.
+    """
+    versions = Q.read_versions()
+    if versions != Q.build_versions():
+        print("versions.json does not match the files. Run `python3 tools/qwt.py versions`")
+        return 1
+    out = Path(args.folder)
+    if out.exists() and any(out.iterdir()):
+        print(f"{out} is not empty")
+        return 1
+    for name in [*versions, "versions.json"]:
+        source = Q.REPO / name
+        if source.is_symlink():
+            print(f"{name} is a link, not a file")
+            return 1
+        target = out / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+    print(f"{len(versions)} files and versions.json are in {out}")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(prog="qwt.py", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -255,6 +284,10 @@ def main() -> int:
     p.add_argument("--check", action="store_true",
                    help="report and exit non-zero instead of writing; used by CI")
     p.set_defaults(fn=cmd_versions)
+
+    p = sub.add_parser("site", help="gather what data.quranwise.app serves")
+    p.add_argument("folder", help="a new or empty folder")
+    p.set_defaults(fn=cmd_site)
 
     args = parser.parse_args()
     return args.fn(args)
