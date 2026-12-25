@@ -65,6 +65,12 @@ CI runs `versions --check` and fails the build if it is out of date.
   `.github/workflows/check-translations.yml` puts there the files in `versions.json`, and that list,
   after the checks have passed on `main`. Nothing else in this repo is published
   (`python3 tools/qwt.py site <folder>` shows what is). A change can take 10 minutes to show.
+  - It publishes nothing if a listed file does not match the list, or is itself a symbolic link.
+    A folder that is a symbolic link is not looked for.
+  - **Re-running an old run can cancel a newer `publish` that is still waiting its turn**: GitHub
+    keeps one waiting job, the latest, and the old one then publishes nothing, as its commit is not
+    the newest. The site stays as it was. Remedy: Actions > check translations > Run workflow, on
+    `main`.
 - **`https://cdn.jsdelivr.net/gh/Mohammedbilal786/quranwise-translations@main/<path>`**: what older
   versions of the app ask, and what newer ones fall back to. It refuses repos over 50 MB some of
   the time, and this one is over.
@@ -74,28 +80,27 @@ or remove a listed file:** older versions of the app still ask for it.
 
 ## Release checklist: a change to the Mushaf layout or the Indo-Pak text
 
-This applies to `mushaf-layout/indopak-16-lines-taj.json` and
-`quran-script/digital-khatt-indopak.json`. **Every change to either is paired with an app
-release within days** (owner rule, 2026-10-16).
+This applies to `mushaf-layout/indopak-16-lines-taj.json`,
+`quran-script/digital-khatt-indopak.json` and `quran-script/qpc-hafs.json`. **A change to one
+of them needs an app update to reach anyone on a version from quranwise#305 on.** For the first two,
+that update follows within days (owner rule, 2026-10-16).
 
-The app ships a widths table (`src/generated/mushafLineWidths.json` in the app repo) that
-is measured against one exact version of each file. From quranwise#182 on, the app also
-ships those exact files.
-
-**A confirmed correction here wins over the copy inside the app.** The reader gets the
-corrected text. But it is a version the table was not measured against, so every Mushaf
-page sizes itself in the #169 fallback until an app update ships a regenerated table:
-- no per-device type size;
-- no magnifier.
-
-The app reports this to Sentry with the data version, so it is visible when it happens.
+**Since quranwise#305 (2026-12-25) the app reads these files only from inside itself.** It never
+downloads them, and deletes copies an older version stored. So a correction here does nothing by
+itself for people on that version or later. Versions before it still download the files: there, a
+corrected layout or Indo-Pak text puts the Mushaf page in the #169 fallback (no per-device type
+size, no magnifier) until the person updates.
 
 1. Make the change here. Regenerate `versions.json` in the same commit (above). CI passes.
-2. In the app repo, set the widths generator's `DATA_COMMIT` to this commit and run
-   `npm run generate:mushaf-widths`.
-3. Re-bundle the two files at that commit (the bundle script, from #182). The app's test
-   fails if a bundled file's sha256 differs from the table's.
-4. Release the app within days. Until readers update, they are in the fallback.
+2. In the app repo, for the layout or the Indo-Pak text: set the widths generator's `DATA_COMMIT` to
+   the commit on `main` after merging (a squash merge makes a new one) and run
+   `npm run generate:mushaf-widths`. For `qpc-hafs.json`: put that commit and the file's sha256 in
+   `src/api/qpcHafsSource.json`.
+3. Run `npm run bundle:mushaf-data`, which puts the files at that commit into the app, and copy that
+   commit's `versions.json` over `src/api/dataFingerprints.json`. The app's tests fail if they do not
+   match. Its accuracy tests (`src/accuracy`) also compare these files with QUL's originals, so a
+   correction that differs from QUL fails there.
+4. Release the app.
 5. Any edit to the Qur'an text itself needs the owner's explicit authorization first,
    whatever the evidence.
 
