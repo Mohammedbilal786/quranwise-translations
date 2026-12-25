@@ -247,7 +247,7 @@ def cmd_site(args) -> int:
     for name in [*versions, "versions.json"]:
         source = Q.REPO / name
         if source.is_symlink():
-            print(f"{name} is a link, not a file")
+            print(f"{name} is a symbolic link, not a file")
             return 1
         target = out / name
         target.parent.mkdir(parents=True, exist_ok=True)
