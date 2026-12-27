@@ -46,9 +46,10 @@ SOURCES = {
 }
 # Fetched from QuranEnc whole, so their notes are already in translations/
 # (field `f`, markers in `t`) and they need no notes file. Key and version as
-# in the README; `review` and `outdated` cover them too.
+# in the README; `review` and `outdated` cover them too. Only what the current
+# app asks for: ka-rwwad (Georgian 1.0.7) is kept for older versions of the app.
 OWN_NOTES = {
-    "ka-rwwad": ("georgian_rwwad", "1.0.7"),
+    "ka-rwwad-108": ("georgian_rwwad", "1.0.8"),
     "ro-islam4ro": ("romanian_project", "1.0.4"),
 }
 
@@ -279,7 +280,7 @@ def cmd_outdated(args) -> int:
 # hadith, and lists notes that quote none. The page says so.
 HADITH = {
     "en-sahih": r"ḥadīth|hadith|narrat|Bukhār|sunnah|prophet|Muḥammad|ﷺ",
-    "ka-rwwad": r"ჰადის|ბუხარ|თირმიზ|სუნნ|მუჰამმად|შუამავ|მოციქულ|წინასწარ",
+    "ka-rwwad-108": r"ჰადის|ბუხარ|თირმიზ|სუნნ|მუჰამმად|შუამავ|მოციქულ|წინასწარ",
     "ro-islam4ro": r"hadis|hadith|Bukhari|sunna|relat|profet|Muhammad",
 }
 CODE = re.compile(r"<[^>]*>|&[#\w]+;")

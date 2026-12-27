@@ -4,7 +4,7 @@ Quran translation text used by the [Quranwise](https://github.com/Mohammedbilal7
 
 ## Source
 
-All files are sourced from [QUL — Quranic Universal Library](https://qul.tarteel.ai/resources/translation) (Tarteel AI), `simple.json` export format — **except two, which come from [QuranEnc.com](https://quranenc.com) under its re-publishing terms: `ka-rwwad` and `ro-islam4ro`.** See Licensing below before touching either.
+All files are sourced from [QUL — Quranic Universal Library](https://qul.tarteel.ai/resources/translation) (Tarteel AI), `simple.json` export format — **except those that come from [QuranEnc.com](https://quranenc.com) under its re-publishing terms: Georgian (`ka-rwwad`, `ka-rwwad-108`) and `ro-islam4ro`.** See Licensing below before touching either.
 
 ## Format
 
@@ -108,6 +108,27 @@ size, no magnifier) until the person updates.
 
 Licensing varies per translation — see [QUL's translations page](https://qul.tarteel.ai/resources/translation) for the license note on each individual resource before adding more files here. Translations explicitly marked "© copyrighted" on that page are not included.
 
+### Georgian: two files, two versions
+
+| File | QuranEnc version | Who asks for it |
+|---|---|---|
+| `translations/ka-rwwad-108.json` | **1.0.8** (2026-12-01), fetched 2026-12-27 | the app from quranwise's `feat/georgian-1.0.8` on |
+| `translations/ka-rwwad.json` | 1.0.7 (2026-07-28) | every version of the app before it, build 8 included |
+
+**Never put 1.0.8's text in `ka-rwwad.json`, or change that file at all.** Each version of the text
+has wrong ayahs of its own, and the app hides them by the file's name. Three ayahs of 1.0.8 have
+another ayah's text (4:6, 9:76, 10:90): an older app would show them, as it hides only the 11 that
+are wrong in 1.0.7. A later QuranEnc version gets a new name for the same reason, unless it is
+certain that no hidden ayah changes, in either direction.
+
+`ka-rwwad-108.json` is exactly what `GET https://quranenc.com/api/v1/translation/sura/georgian_rwwad/{n}`
+served: each `t` is its `translation` string and `f` its `footnotes` string, present only where there
+is a footnote (371 ayahs). QuranEnc's own CSV download has the same text and notes in all 6,236 ayahs.
+Its small slips are left as they are. All that the next section says about the terms, about not
+normalising and about credit holds for it too. Unlike 1.0.7 it has no line breaks inside an ayah, so
+`check` reports nothing for it. On 2026-12-27 QuranEnc's page listed six terms: the one about "keeping
+the transcript information inside the document" was no longer there.
+
 ### `ka-rwwad` is not from QUL — read this before touching it
 
 Apart from `ro-islam4ro` (next section), every other translation here came from QUL. The Georgian edition did not: QUL's
@@ -150,13 +171,14 @@ What that means in practice for this repo:
   with a second field; `normalise_edition` preserves all fields for that reason.
 - **Terms 2 and 3 are satisfied in the app**, not just here — the
   note under the translation picker and the About screen name the publisher,
-  QuranEnc.com and the version. Both read the `ka-rwwad` record in
+  QuranEnc.com and the version. Both read the file's own record in
   `src/content/translationCredits.ts` in the app repo.
 - **Term 6 is an ongoing obligation.** QuranEnc still flag this translation as
-  "in progress", so revisions should be expected. The version is exposed nowhere
-  in their API (and `georgian_rwwad` is absent from `/translations/list` for the
-  same reason), so it has to be read off the website. On any re-fetch, bump both
-  the version above and the `ka-rwwad` version in the app's
+  "in progress", so revisions should be expected. **A re-fetch goes in a new file, never in this
+  one: see "Georgian: two files, two versions" above.** Since 1.0.8
+  `/translations/list` gives its version (it did not before), so
+  `tools/qwnotes.py outdated` reports a newer one. On any re-fetch, record
+  the version above and in the new file's record in the app's
   `src/content/translationCredits.ts` (its test pins the version too).
 - **Term 5**: report corrections via `POST https://quranenc.com/api/v1/translations/note`.
 
@@ -225,14 +247,15 @@ are moved to `ro-islam4ro` by the app.
 | `translations/ru-kuliev.json` | Russian | Elmir Kuliev |
 | `translations/zh-majian.json` | Chinese (Simplified) | Ma Jian |
 | `translations/ur-jalandhry.json` | Urdu | Fatah Muhammad Jalandhari |
-| `translations/ka-rwwad.json` | Georgian | Rowwad Translation Center (via QuranEnc.com, **not** QUL) |
+| `translations/ka-rwwad-108.json` | Georgian, 1.0.8 | Rowwad Translation Center (via QuranEnc.com, **not** QUL) |
+| `translations/ka-rwwad.json` | Georgian, 1.0.7, for older versions of the app | the same |
 | `translations/ro-islam4ro.json` | Romanian | Islam4ro.com (via QuranEnc.com, **not** QUL) |
 
 ## `translation-notes/`
 
 Translators' notes (footnotes) for translations that came from QUL, whose export strips the
 notes QuranEnc publishes with them. One file per translation, fetched from **QuranEnc.com**
-under the seven terms quoted above. `ka-rwwad` and `ro-islam4ro` need none: they came from
+under the seven terms quoted above. Georgian and `ro-islam4ro` need none: they came from
 QuranEnc whole, notes included.
 
 | File | From | Version | Fetched | Ayahs | Notes |
