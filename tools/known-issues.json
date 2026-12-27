@@ -10,6 +10,16 @@
     "fails the build."
   ],
   "accepted": {
+    "ka-rwwad-108": {
+      "another-ayahs-text": {
+        "verses": [
+          "4:6",
+          "9:76",
+          "10:90"
+        ],
+        "why": "Not something `check` finds: recorded so that nobody looks for it again. QuranEnc's version 1.0.8 has another ayah's text here: 4:6 has 3:195's, 9:76 has 9:87's, 10:90 has 10:35's. Its API and its own CSV download agree, so fetching again does not fix it. The app hides the three (hiddenTranslations.json there). Version 1.0.7 (ka-rwwad.json) is right in these three, but the versions are never mixed and nothing here may be repaired: QuranEnc's terms allow no change."
+      }
+    },
     "ku-amin": {
       "missing-ayah": {
         "verses": [

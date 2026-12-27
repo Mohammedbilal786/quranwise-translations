@@ -387,7 +387,10 @@ def normalise_text(text: str, *, strip_controls: bool = False) -> str:
 # ro-islam4ro (added 2026-09-17, replacing ro-grigore in the app -- see
 # quranwise#112) comes from QuranEnc.com under the same seven terms, so it is
 # held to the same rule: stored exactly as the API returns it, footnotes and all.
-UNMODIFIABLE = frozenset({"ka-rwwad", "ro-islam4ro"})
+#
+# ka-rwwad-108 is QuranEnc's version 1.0.8 of the Georgian (2026-12-27), under a
+# name of its own because installed apps still ask for ka-rwwad (1.0.7).
+UNMODIFIABLE = frozenset({"ka-rwwad", "ka-rwwad-108", "ro-islam4ro"})
 
 
 def normalise_edition(data: dict, name: str | None = None) -> tuple[dict, int]:
