@@ -112,7 +112,7 @@ Licensing varies per translation — see [QUL's translations page](https://qul.t
 
 | File | QuranEnc version | Who asks for it |
 |---|---|---|
-| `translations/ka-rwwad-108.json` | **1.0.8** (2026-12-01), fetched 2026-12-27 | the app from quranwise's `feat/georgian-1.0.8` on |
+| `translations/ka-rwwad-108.json` | **1.0.8** (2026-12-01), fetched 2026-12-27 | the app from the change of 2026-12-27 on (quranwise, `feat/georgian-1.0.8`) |
 | `translations/ka-rwwad.json` | 1.0.7 (2026-07-28) | every version of the app before it, build 8 included |
 
 **Never put 1.0.8's text in `ka-rwwad.json`, or change that file at all.** Each version of the text
