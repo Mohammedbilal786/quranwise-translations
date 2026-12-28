@@ -142,7 +142,15 @@ ayahs of its own, and the app hides them by the file's name. QUL gives no versio
 has the year and month of its file. The faults known in each are in `tools/known-issues.json`.
 
 The text is QUL's, through `qwt.py convert`. In all 12,472 ayahs that changed one thing: an invisible
-byte order mark before Polish 1:1. QUL lists both as "Copyright free".
+byte order mark before Polish 1:1.
+
+QUL lists both as "Copyright free (Goodword Books / CPS International)" and asks that its licence page be
+linked wherever the file is used or passed on:
+
+- Polish: translated by Józef Bielawski, published by Goodword Books / CPS International. Source: QUL
+  (qul.tarteel.ai), <https://qul.tarteel.ai/resources/translation/jozef-bielawski?tab=licence>
+- Chinese: translated by Ma Jian, published by Goodword Books / CPS International. Source: QUL
+  (qul.tarteel.ai), <https://qul.tarteel.ai/resources/translation/chinese-translation-simplified-ma-jain?tab=licence>
 
 ### `ka-rwwad` is not from QUL — read this before touching it
 
