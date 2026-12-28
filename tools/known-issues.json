@@ -10,6 +10,73 @@
     "fails the build."
   ],
   "accepted": {
+    "pl-bielawski-202612": {
+      "faults-in-quls-new-file": {
+        "verses": [
+          "10:55",
+          "15:95",
+          "15:96",
+          "16:118",
+          "21:31",
+          "21:32",
+          "29:21",
+          "50:5",
+          "50:6",
+          "64:17",
+          "59:22",
+          "59:23",
+          "6:132",
+          "6:133",
+          "7:163",
+          "8:42",
+          "16:81",
+          "19:58",
+          "28:9",
+          "33:43",
+          "41:15",
+          "6:97",
+          "16:45",
+          "10:37",
+          "2:221",
+          "12:15",
+          "20:39",
+          "25:4",
+          "40:37",
+          "65:4",
+          "91:14",
+          "91:15"
+        ],
+        "why": "Not something `check` finds: recorded so that nobody looks for it again. QUL's file 241 as updated on 2026-12-27. Not repaired from the file before it: 10:55, 15:95, 15:96, 16:118, 21:31, 21:32, 29:21, 50:5, 50:6, 64:17 (part missing or one ayah too early or late). New in this file: 59:22 is joined to the end of 59:23 and 59:23 holds 59:24; the start of 6:133 stands in 6:132; the last sentence is missing at 7:163, 8:42, 16:81, 19:58, 28:9, 33:43, 41:15; the meaning is changed or cut at 6:97, 16:45, 10:37. Also new: the second half of 91:14 stands at the start of 91:15; a wrong word at 65:4 (\"pardon\" for \"ease\"), 40:37 (\"progress\" for \"plot\"), 12:15 (\"truth\" for \"deed\") and 20:39 (\"perhaps\" for \"the sea\"). In the file before it too: the middle of 2:221 and the last sentence of 25:4 are missing. The app hides these 32 (hiddenTranslations.json there). Nothing here may be repaired by hand; take a newer QUL file, under a new name."
+      }
+    },
+    "zh-majian-202612": {
+      "faults-in-quls-new-file": {
+        "verses": [
+          "6:28",
+          "6:128",
+          "10:78",
+          "12:26",
+          "12:104",
+          "22:77",
+          "26:24",
+          "38:78",
+          "43:66",
+          "44:21",
+          "78:30",
+          "35:45",
+          "37:182",
+          "49:18",
+          "67:30",
+          "75:40",
+          "90:2",
+          "13:42",
+          "13:43",
+          "30:30",
+          "78:38"
+        ],
+        "why": "Not something `check` finds: recorded so that nobody looks for it again. QUL's file 267 as updated on 2026-12-27. The next ayah is stuck on the end, usually with its number, at 6:28, 6:128, 10:78, 12:26, 12:104, 22:77, 26:24, 38:78, 43:66, 44:21, 78:30; the next surah's opening at 35:45, 37:182, 49:18, 67:30; a word is lost at 75:40 and 90:2. 78:38 says the opposite (one character). In the file before it too: the end of 13:42 stands at the start of 13:43, and 30:30 has a garbled word. The app hides these 21 (hiddenTranslations.json there). A section sign stands in 208 ayahs and is left as it is. Nothing here may be repaired by hand; take a newer QUL file, under a new name."
+      }
+    },
     "ka-rwwad-108": {
       "another-ayahs-text": {
         "verses": [
@@ -86,6 +153,46 @@
           "3:4"
         ],
         "why": "DELIBERATELY BLANKED by the owner on 2026-09-18, not missing upstream. QUL resource 127 merges canonical 3:3 and 3:4 into a single cell, and the rest of surah 3 was shifted one slot as a result. The shift has been re-aligned (3:5-3:198 moved back, 3:199 rejoined from its two halves); these two slots are the part that cannot be repaired mechanically, because splitting the merged Finnish sentence at the canonical 3:3/3:4 boundary is an editorial judgement a Finnish speaker must make -- the translator's clause order straddles the boundary. Blank is the honest state: the app renders 'Translation not available for this ayah' here, exactly as it does for ku-amin 108:3, rather than showing one verse's text under two numbers. The merged text is preserved in git history and quoted in quranwise#113, which carries the recommended split for whenever a Finnish reader can confirm it."
+      }
+    },
+    "pl-bielawski": {
+      "found-2026-12-28": {
+        "verses": [
+          "2:221",
+          "7:146",
+          "17:94",
+          "25:4",
+          "43:30",
+          "97:5"
+        ],
+        "why": "Not something `check` finds: recorded so that nobody looks for it again. Found on 2026-12-28 by comparing this file with QUL's next one: a lost or misspelled \"not\" or a wrong word turns the meaning round, or part is missing. 2:221 and 25:4 are the same in pl-bielawski-202612; the others are right there. The app hides them (hiddenTranslations.json there). Nothing here may be repaired by hand."
+      }
+    },
+    "zh-majian": {
+      "found-2026-12-28": {
+        "verses": [
+          "3:102",
+          "4:140",
+          "4:159",
+          "13:42",
+          "13:43",
+          "26:117",
+          "26:119",
+          "30:30",
+          "85:20",
+          "99:6",
+          "99:7",
+          "99:8"
+        ],
+        "why": "Not something `check` finds: recorded so that nobody looks for it again. Found on 2026-12-28 by comparing this file with QUL's next one: another ayah's text, a missing part, or a wrong word. 13:42, 13:43 and 30:30 are the same in zh-majian-202612; the others are right there. The app hides them (hiddenTranslations.json there). Nothing here may be repaired by hand."
+      }
+    },
+    "ru-kuliev": {
+      "found-2026-12-28": {
+        "verses": [
+          "35:25"
+        ],
+        "why": "Not something `check` finds: recorded so that nobody looks for it again. An extra \"not\" turns the meaning round. QUL's file 247 of 2026-12-27 is right here but has faults of its own at 9:95, 22:76 and 37:99, so the app keeps this one. The app hides them (hiddenTranslations.json there). Nothing here may be repaired by hand."
       }
     }
   },
@@ -343,6 +450,14 @@
           "37:138"
         ],
         "why": "Identical to the preceding ayah with no Arabic similarity to explain it. Surviving both gates, so worth a human read -- but repeating a neighbour is not by itself proof of a defect, and nothing here may be repaired by rule. See HEURISTIC_OPT_OUT in qwtrans.py."
+      }
+    },
+    "zh-majian-202612": {
+      "verse-offset": {
+        "verses": [
+          "90:4"
+        ],
+        "why": "Read beside English on 2026-12-28: 90:1 to 90:10 each hold their own ayah. The only fault there is one lost word in 90:2, which the app hides."
       }
     },
     "zh-majian": {

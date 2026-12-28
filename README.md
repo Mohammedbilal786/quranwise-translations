@@ -129,6 +129,29 @@ normalising and about credit holds for it too. Unlike 1.0.7 it has no line break
 `check` reports nothing for it. On 2026-12-27 QuranEnc's page listed six terms: the one about "keeping
 the transcript information inside the document" was no longer there.
 
+### Polish and Chinese: two files each, two versions
+
+| File | QUL's file | Who asks for it |
+|---|---|---|
+| `translations/pl-bielawski-202612.json` | 241, updated 2026-12-27 23:35 UTC (zip md5 `a681ba5940c89d8244fcc2f769c326ac`) | the app from the change of 2026-12-28 on |
+| `translations/zh-majian-202612.json` | 267, updated 2026-12-27 23:32 UTC (zip md5 `e365c2a1a6a4ffefb65a9151fc426a30`) | the same |
+| `translations/pl-bielawski.json`, `translations/zh-majian.json` | the ones before them | every version of the app before it, build 8 included |
+
+As with Georgian: **never put a newer text in a file that already exists here.** Each version has wrong
+ayahs of its own, and the app hides them by the file's name. QUL gives no version numbers, so the name
+has the year and month of its file. The faults known in each are in `tools/known-issues.json`.
+
+The text is QUL's, through `qwt.py convert`. In all 12,472 ayahs that changed one thing: an invisible
+byte order mark before Polish 1:1.
+
+QUL lists both as "Copyright free (Goodword Books / CPS International)" and asks that its licence page be
+linked wherever the file is used or passed on:
+
+- Polish: translated by Józef Bielawski, published by Goodword Books / CPS International. Source: QUL
+  (qul.tarteel.ai), <https://qul.tarteel.ai/resources/translation/jozef-bielawski?tab=licence>
+- Chinese: translated by Ma Jian, published by Goodword Books / CPS International. Source: QUL
+  (qul.tarteel.ai), <https://qul.tarteel.ai/resources/translation/chinese-translation-simplified-ma-jain?tab=licence>
+
 ### `ka-rwwad` is not from QUL — read this before touching it
 
 Apart from `ro-islam4ro` (next section), every other translation here came from QUL. The Georgian edition did not: QUL's
@@ -245,7 +268,10 @@ are moved to `ro-islam4ro` by the app.
 | `translations/en-sahih.json` | English | Saheeh International |
 | `translations/de-bubenheim.json` | German | Frank Bubenheim and Nadeem |
 | `translations/ru-kuliev.json` | Russian | Elmir Kuliev |
-| `translations/zh-majian.json` | Chinese (Simplified) | Ma Jian |
+| `translations/zh-majian-202612.json` | Chinese (Simplified), December 2026 | Ma Jian |
+| `translations/zh-majian.json` | Chinese (Simplified), for older versions of the app | the same |
+| `translations/pl-bielawski-202612.json` | Polish, December 2026 | Józef Bielawski |
+| `translations/pl-bielawski.json` | Polish, for older versions of the app | the same |
 | `translations/ur-jalandhry.json` | Urdu | Fatah Muhammad Jalandhari |
 | `translations/ka-rwwad-108.json` | Georgian, 1.0.8 | Rowwad Translation Center (via QuranEnc.com, **not** QUL) |
 | `translations/ka-rwwad.json` | Georgian, 1.0.7, for older versions of the app | the same |
