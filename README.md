@@ -81,17 +81,19 @@ or remove a listed file:** older versions of the app still ask for it.
 ## Release checklist: a change to the Mushaf layout or the Indo-Pak text
 
 This applies to `mushaf-layout/indopak-16-lines-taj.json`,
-`quran-script/digital-khatt-indopak.json` and `quran-script/qpc-hafs.json`. **A change to one
-of them needs an app update to reach anyone on a version from quranwise#305 on.** For the first two,
+the Indo-Pak text (`quran-script/digital-khatt-indopak-202612.json` since the change of 2026-12-29)
+and `quran-script/qpc-hafs.json`. **A change to one of them needs an app update to reach anyone on a version from quranwise#305 on.** For the first two,
 that update follows within days (owner rule, 2026-10-16).
 
 **Since quranwise#305 (2026-12-25) the app reads these files only from inside itself.** It never
 downloads them, and deletes copies an older version stored. So a correction here does nothing by
 itself for people on that version or later. Versions before it still download the files: there, a
 corrected layout or Indo-Pak text puts the Mushaf page in the #169 fallback (no per-device type
-size, no magnifier) until the person updates.
+size, no magnifier) until the person updates. That is why a corrected Indo-Pak text gets **a new file
+with a name of its own**, and the old one is never edited (see `quran-script/`, below).
 
-1. Make the change here. Regenerate `versions.json` in the same commit (above). CI passes.
+1. Make the change here (for the Indo-Pak text, in a new file, and put its name in the app's
+   `src/reading/mushafLayouts.ts`). Regenerate `versions.json` in the same commit (above). CI passes.
 2. In the app repo, for the layout or the Indo-Pak text: set the widths generator's `DATA_COMMIT` to
    the commit on `main` after merging (a squash merge makes a new one) and run
    `npm run generate:mushaf-widths`. For `qpc-hafs.json`: put that commit and the file's sha256 in
@@ -391,7 +393,25 @@ Flat map keyed `"<surah>:<ayah>"`, each value an array of related ayahs:
 
 Only the 1,644 ayahs (of 6,236) with at least one match are present.
 
-## `quran-script/digital-khatt-indopak.json`
+## `quran-script/digital-khatt-indopak-202612.json` and `quran-script/digital-khatt-indopak.json`
+
+| File | QUL's file | Who asks for it |
+|---|---|---|
+| `quran-script/digital-khatt-indopak-202612.json` | 1329, updated 2026-12-29 (zip md5 `4948ac1d853ca3921ad0b34b1edb002f`) | the app from the change of 2026-12-29 on, which has it inside itself |
+| `quran-script/digital-khatt-indopak.json` | the same, of 2026-02-03 (zip md5 `fa5c2d8f9a7a82f316348bb4d6de384a`) | every version of the app before it |
+
+**The new file differs from the old one in three words and nothing else**: QUL's own corrections of
+2026-12-29, copied from its file by a program, on the app owner's explicit yes the same day.
+
+| Place (surah:ayah:word) | Before | After | What QUL corrected |
+|---|---|---|---|
+| 4:15:16 | يَتَوَفّٰهُنَّ | يَتَوَفّٰىهُنَّ | U+0649 (the silent letter) added after the small alif |
+| 30:45:5 | الصَّلِحٰتِ | الصّٰلِحٰتِ | U+0670 (small alif) in place of U+064E (fatha) on the third letter |
+| 39:56:7 | فَرَّطْتُ | فَرَّطْتُّ | U+0651 (shadda) added on the last letter |
+
+**Never change the old file.** A version of the app older than quranwise#305 downloads it, and would lose
+its per-device type size and the magnifier over a text its widths table was not measured from (the
+release checklist, above). All that follows holds for both files.
 
 Indo-Pak Qur'an script text, sourced from QUL's [Digital Khatt Indopak Script - Word by Word](https://qul.tarteel.ai/resources/quran-script/565) resource. Replaces the app's previous Indo-Pak script source (a `fawazahmed0/quran-api` edition rendered in Noto Naskh Arabic, resolved in issue #21/#14) — a full replacement, not an addition, per an explicit call by the app owner after weighing both.
 
@@ -405,7 +425,24 @@ The raw export is word-by-word, keyed `"<surah>:<ayah>:<word>"`; converted here 
 
 All 114 surahs / 6,236 ayahs present and verified against the standard per-surah ayah-count table — no gaps, no extras.
 
-**Licensing note — the FONT is confirmed clean; this file's TEXT is not.** These are two separate questions and they have different answers. Corrected 2026-08-31 — this note previously read "confirmed clean, not an exception" and was about the font throughout, which let it be read as a green light for the data. It was not one.
+**Licence of the text, as QUL's page words it on 2026-12-29: "Sadaqa-e-Jaria (non-commercial)".** Read on
+[the text's licence page](https://qul.tarteel.ai/resources/quran-script/digital-khatt-indopak-script-word-by-word?tab=licence):
+
+> Prepared by Ayman Siddiqui and R. Siddiqua for the service of the Quran and released as Sadaqah Jariyah. Free to use in free and personal apps, sites and projects, with no ads, no paywall and clear attribution. Commercial use needs their written permission.
+
+Under "Ask first" the page lists "Free (Sadaqa-e-Jaria) apps with paid premium features and no ads", and
+under "Terms and conditions": no ads and no paywall, only as Sadaqa-e-Jaria, clear attribution. It names as
+copyright holders Ayman Siddiqui, Al-Qalam and Ghandhara Software, and the King Fahd Glorious Quran Printing
+Complex (KFGQPC), and thanks Dr. Amine Anane for converting the script to standard Unicode. It asks for this
+credit wherever the text is used or passed on:
+
+> Digital Khatt Indopak Script - Word by Word
+> For the full licence, see https://qul.tarteel.ai/resources/quran-script/digital-khatt-indopak-script-word-by-word?tab=licence
+
+QUL listed the same text as CC BY 4.0 before. The notes below, of August to October 2026, are from when its
+page said nothing; for the text, what the page says today replaces them.
+
+**Licensing note of 2026-08-31 — the FONT is confirmed clean; this file's TEXT is not.** These are two separate questions and they have different answers. Corrected 2026-08-31 — this note previously read "confirmed clean, not an exception" and was about the font throughout, which let it be read as a green light for the data. It was not one.
 
 **Font — clean.** The companion font (`font/568`, see the [quranwise](https://github.com/Mohammedbilal786/quranwise) app repo's bundled `.otf`) is DigitalKhatt's Indopak font, `github.com/DigitalKhatt/indopakfont` — confirmed OFL-1.1 via the GitHub repo's own license metadata *and* the font file's own embedded OFL name-table entries, sponsored directly by Tarteel AI (QUL's own creator). Glyph coverage of the font against every character actually used in this file's text was verified via fontTools against the full dataset (not a spot check): 84/85 unique characters resolve, the one non-match being the U+202E control code described above (inherently glyph-less in any font, not a coverage gap).
 
